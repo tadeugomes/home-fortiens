@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortiens: plataformas de planejamento de infraestrutura</title>
+<meta name="description" content="A Fortiens transforma dados em respostas para quem planeja infraestrutura portuária: demanda, capacidade e impacto de cada investimento.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Fortiens: plataformas de planejamento de infraestrutura">
+<meta property="og:description" content="Demanda, capacidade e impacto de investimentos em infraestrutura, a começar pelos portos.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/fortiens-simbolo-reduzido-cor.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2545;
+    --rota: #1A5BB0;
+    --sinal: #3FA9F5;
+    --nevoa: #EEF4FB;
+    --grafite: #4A5A6E;
+    --branco: #FFFFFF;
+    --claro-no-navy: #D6E3F4;
+
+    --titulo: "Sora", Arial, Helvetica, sans-serif;
+    --texto: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+
+    --margem: clamp(1.25rem, 5vw, 4.5rem);
+    --largura: 76rem;
+    --h2: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--branco);
+    color: var(--navy);
+    font-family: var(--texto);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--sinal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .pular {
+    position: absolute;
+    left: var(--margem);
+    top: -4rem;
+    padding: .6rem 1rem;
+    background: var(--navy);
+    color: var(--branco);
+    border-radius: 0 0 6px 6px;
+    z-index: 10;
+  }
+  .pular:focus { top: 0; }
+
+  .faixa {
+    width: 100%;
+    max-width: var(--largura);
+    margin-inline: auto;
+    padding-inline: var(--margem);
+  }
+
+  .titulo-secao {
+    font-family: var(--titulo);
+    font-weight: 600;
+    font-size: var(--h2);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  /* Cabeçalho */
+  .topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.75rem;
+  }
+  .topo-marca img { width: 176px; height: auto; }
+  .topo-nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); }
+  .topo-nav a {
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    padding-block: .35rem;
+    border-bottom: 2px solid transparent;
+  }
+  .topo-nav a:hover { border-bottom-color: var(--sinal); }
+
+  /* Abertura */
+  .abertura { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(3rem, 7vw, 6rem); }
+  .abertura h1 {
+    font-family: var(--titulo);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 1.2rem + 5.6vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 15ch;
+    text-wrap: balance;
+  }
+  .abertura p {
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    max-width: 56ch;
+    font-size: clamp(1.0625rem, 1rem + .4vw, 1.3125rem);
+    color: var(--grafite);
+  }
+
+  /* Abertura com imagem de fundo */
+  .abertura-imagem {
+    background:
+      linear-gradient(90deg, rgba(11, 37, 69, .9) 0%, rgba(11, 37, 69, .62) 55%, rgba(11, 37, 69, .3) 100%),
+      url("assets/abertura.jpg") center / cover no-repeat var(--navy);
+    color: var(--branco);
+    padding-block: clamp(4rem, 11vw, 9rem);
+  }
+  .abertura-imagem p { color: var(--claro-no-navy); }
+
+  /* Portos: três plataformas que se cruzam */
+  .portos {
+    background: var(--nevoa);
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+  .portos-intro { max-width: 60ch; margin-top: 1.25rem; color: var(--grafite); }
+
+  .portos-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .cruzamento { position: sticky; top: 1.5rem; }
+  .cruzamento svg { width: 100%; height: auto; overflow: visible; }
+
+  .circ {
+    stroke-width: 2.5;
+    transition: fill-opacity .25s, opacity .25s;
+    animation: aproximar 1.1s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .circ-demanda    { fill: var(--sinal); stroke: var(--sinal); fill-opacity: .26; --dx: -70px; --dy: -45px; }
+  .circ-capacidade { fill: var(--rota);  stroke: var(--rota);  fill-opacity: .24; --dx: 70px;  --dy: -45px; }
+  .circ-impacto    { fill: var(--navy);  stroke: var(--navy);  fill-opacity: .18; --dx: 0px;   --dy: 80px; }
+
+  .rotulo-nome {
+    font-family: var(--titulo);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    fill: var(--navy);
+    text-anchor: middle;
+  }
+  .rotulo-cruza {
+    font-family: var(--texto);
+    font-weight: 500;
+    font-size: 19px;
+    fill: var(--navy);
+    text-anchor: middle;
+  }
+  .rotulo-centro {
+    font-family: var(--titulo);
+    font-weight: 600;
+    font-size: 19px;
+    fill: var(--navy);
+    text-anchor: middle;
+  }
+  .rotulos { animation: revelar .5s ease-out .9s both; pointer-events: none; }
+
+  .portos-grade[data-ativo] .circ { opacity: .35; }
+  .portos-grade[data-ativo="demanda"] .circ-demanda,
+  .portos-grade[data-ativo="capacidade"] .circ-capacidade,
+  .portos-grade[data-ativo="impacto"] .circ-impacto { opacity: 1; fill-opacity: .5; }
+
+  .plataformas { display: grid; gap: clamp(2.25rem, 4vw, 3.25rem); }
+
+  .plataforma h3 {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-family: var(--titulo);
+    font-weight: 600;
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .cor {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    transition: transform .2s;
+  }
+  .cor-demanda { background: var(--sinal); }
+  .cor-capacidade { background: var(--rota); }
+  .cor-impacto { background: var(--navy); }
+  .plataforma:hover .cor, .plataforma:focus-within .cor { transform: scale(1.35); }
+
+  .plataforma p { margin-top: .8rem; max-width: 52ch; }
+  .plataforma .cruza { font-size: .9375rem; color: var(--grafite); }
+
+  .acessar {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: .7rem 1.15rem;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.3;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color .15s, color .15s;
+  }
+  .acessar:hover { background: var(--navy); color: var(--branco); }
+
+  /* Empresa */
+  .empresa {
+    background: var(--navy);
+    color: var(--branco);
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+  .empresa .titulo-secao { max-width: 24ch; }
+  .empresa-texto {
+    margin-top: 1.5rem;
+    max-width: 60ch;
+    font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+    color: var(--claro-no-navy);
+  }
+  .entregas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .entregas li { border-top: 2px solid var(--sinal); padding-top: 1.1rem; }
+  .entregas h3 {
+    font-family: var(--titulo);
+    font-weight: 600;
+    font-size: 1.1875rem;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .entregas p { margin-top: .6rem; color: var(--claro-no-navy); font-size: 1rem; }
+
+  /* Contato */
+  .contato { padding-block: clamp(3.5rem, 8vw, 7rem); }
+  .contato-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .contato p { max-width: 50ch; color: var(--grafite); }
+  .escrever {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: .85rem 1.5rem;
+    background: var(--rota);
+    color: var(--branco);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .15s;
+  }
+  .escrever:hover { background: var(--navy); }
+
+  /* Rodapé */
+  .rodape { background: var(--navy); color: var(--claro-no-navy); padding-block: 2.75rem; }
+  .rodape-grade {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+  }
+  .rodape img { width: 156px; height: auto; }
+  .rodape ul { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: .9375rem; }
+  .rodape a { text-decoration: none; border-bottom: 1px solid transparent; }
+  .rodape a:hover { border-bottom-color: var(--sinal); color: var(--branco); }
+  .rodape small { font-size: .875rem; flex-basis: 100%; color: #A9BCD6; }
+
+  @keyframes aproximar {
+    from { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+    to   { transform: translate(0, 0); opacity: 1; }
+  }
+  @keyframes revelar { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (max-width: 860px) {
+    .portos-grade, .contato-grade { grid-template-columns: minmax(0, 1fr); }
+    .cruzamento { position: static; max-width: 30rem; margin-inline: auto; width: 100%; }
+    .entregas { grid-template-columns: minmax(0, 1fr); }
+    .contato-grade { align-items: start; }
+  }
+  @media (max-width: 520px) {
+    .topo { flex-direction: column; align-items: flex-start; gap: 1rem; padding-block: 1.25rem; }
+    .topo-marca img { width: 152px; }
+    .rotulo-nome { font-size: 24px; }
+    .rotulo-cruza, .rotulo-centro { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .circ, .rotulos { animation: none; }
+    .circ, .cor, .acessar, .escrever { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#portos">Ir para as plataformas</a>
+
+<header class="faixa topo">
+  <a class="topo-marca" href="./" aria-label="Fortiens, página inicial">
+    <img src="assets/fortiens-horizontal-cor.svg" alt="Fortiens" width="176" height="42">
+  </a>
+  <nav class="topo-nav" aria-label="Seções">
+    <a href="#portos">Portos</a>
+    <a href="#empresa">Empresa</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <section class="abertura abertura-imagem">
+    <div class="faixa">
+      <h1>Inteligência estratégica.</h1>
+      <p>A Fortiens transforma dados em respostas para quem planeja infraestrutura portuária: qual será a demanda, quanto a estrutura suporta e o que cada investimento devolve à economia.</p>
+    </div>
+  </section>
+
+  <section class="portos" id="portos">
+    <div class="faixa">
+      <h2 class="titulo-secao">Portos: três plataformas, um mesmo porto.</h2>
+      <p class="portos-intro">Cada plataforma parte de um ângulo e avança sobre o território das outras. É nos cruzamentos que aparecem as respostas que orientam o investimento.</p>
+
+      <div class="portos-grade" id="portos-grade">
+        <figure class="cruzamento" style="margin:0">
+          <svg viewBox="20 10 560 530" role="img" aria-labelledby="cruz-titulo cruz-desc">
+            <title id="cruz-titulo">Como as três plataformas portuárias se cruzam</title>
+            <desc id="cruz-desc">Demanda e Capacidade se cruzam no ano de saturação. Demanda e Impacto, no retorno público. Capacidade e Impacto, no efeito das obras. As três juntas sustentam a decisão de investimento.</desc>
+            <circle class="circ circ-demanda" data-plataforma="demanda" cx="220" cy="200" r="170"/>
+            <circle class="circ circ-capacidade" data-plataforma="capacidade" cx="380" cy="200" r="170"/>
+            <circle class="circ circ-impacto" data-plataforma="impacto" cx="300" cy="345" r="170"/>
+            <g class="rotulos" aria-hidden="true">
+              <text class="rotulo-nome" x="134" y="150">Demanda</text>
+              <text class="rotulo-nome" x="462" y="150">Capacidade</text>
+              <text class="rotulo-nome" x="300" y="462">Impacto</text>
+              <text class="rotulo-cruza" x="300" y="108">ano de<tspan x="300" dy="1.25em">saturação</tspan></text>
+              <text class="rotulo-cruza" x="200" y="312">retorno<tspan x="200" dy="1.25em">público</tspan></text>
+              <text class="rotulo-cruza" x="402" y="312">efeito das<tspan x="402" dy="1.25em">obras</tspan></text>
+              <text class="rotulo-centro" x="300" y="252">decisão</text>
+            </g>
+          </svg>
+        </figure>
+
+        <ul class="plataformas">
+          <li class="plataforma" data-plataforma="demanda">
+            <h3><span class="cor cor-demanda"></span>Demanda Portuária</h3>
+            <p>Projeta a carga de mais de 30 portos até 2050, em três cenários, por perfil de carga e sentido. Mostra de que municípios a carga sai e confronta a projeção com a capacidade de cada porto.</p>
+            <p class="cruza">Cruza com a Capacidade no ano em que o porto se esgota e com o Impacto no retorno público do investimento que resolve o gargalo.</p>
+            <a class="acessar" href="https://demandaportuaria.com.br/">Acessar demandaportuaria.com.br</a>
+          </li>
+
+          <li class="plataforma" data-plataforma="capacidade">
+            <h3><span class="cor cor-capacidade"></span>Capacidade Portuária</h3>
+            <p>Calcula quanto cada terminal consegue movimentar a partir das atracações reais. Soma cais, armazenagem e acessos terrestres, aponta o gargalo e entrega relatório em Excel com os dados e as contas para auditoria.</p>
+            <p class="cruza">Cruza com a Demanda no ano de saturação e com o Impacto ao medir o que cada obra planejada acrescenta ao terminal.</p>
+            <a class="acessar" href="https://saturacaoportuaria.com.br/">Acessar saturacaoportuaria.com.br</a>
+          </li>
+
+          <li class="plataforma" data-plataforma="impacto">
+            <h3><span class="cor cor-impacto"></span>Impacto Portuário</h3>
+            <p>Estima o efeito de um investimento sobre produção, emprego, renda, arrecadação e PIB, separando o que fica na região do que vai para outros estados. Traz também a leitura social e a ambiental, e gera notas técnicas em PDF e Word.</p>
+            <p class="cruza">Cruza com a Demanda e a Capacidade ao dar valor econômico à carga prevista e às obras que a tornam possível.</p>
+            <a class="acessar" href="https://impactoportuario.com.br/">Acessar impactoportuario.com.br</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="empresa" id="empresa">
+    <div class="faixa">
+      <h2 class="titulo-secao">Um mesmo método para toda infraestrutura.</h2>
+      <p class="empresa-texto">Em qualquer setor, quem planeja precisa das mesmas três medidas: a demanda que vem, a capacidade que existe e o impacto de investir. A Fortiens constrói essas medidas e as entrega em plataformas prontas para uso.</p>
+
+      <ul class="entregas">
+        <li>
+          <h3>Plataformas</h3>
+          <p>Acesso online, com conta, para autoridades, órgãos de governo, operadores e investidores consultarem e simularem cenários.</p>
+        </li>
+        <li>
+          <h3>Estudos sob medida</h3>
+          <p>Notas técnicas dedicadas quando a pergunta pede um recorte próprio, com a mesma metodologia das plataformas.</p>
+        </li>
+        <li>
+          <h3>Método documentado</h3>
+          <p>Cada resultado vem acompanhado dos dados e da metodologia usados, para que possa ser conferido.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="faixa contato-grade">
+      <h2 class="titulo-secao">Fale com a Fortiens.</h2>
+      <div>
+        <p>Escreva para pedir acesso a uma plataforma, agendar uma demonstração ou encomendar um estudo. Conte qual infraestrutura você quer analisar.</p>
+        <a class="escrever" href="mailto:tadeu.teixeira@ufma.br?subject=Contato%20pelo%20site%20da%20Fortiens">Escrever para a Fortiens</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="faixa rodape-grade">
+    <img src="assets/fortiens-horizontal-negativo.svg" alt="Fortiens" width="156" height="37">
+    <ul>
+      <li><a href="https://demandaportuaria.com.br/">Demanda Portuária</a></li>
+      <li><a href="https://saturacaoportuaria.com.br/">Capacidade Portuária</a></li>
+      <li><a href="https://impactoportuario.com.br/">Impacto Portuário</a></li>
+    </ul>
+    <small>© 2026 Fortiens</small>
+  </div>
+</footer>
+
+<script>
+  // Destaca no diagrama a plataforma apontada na lista, e vice-versa.
+  (function () {
+    var grade = document.getElementById('portos-grade');
+    if (!grade) return;
+    grade.querySelectorAll('[data-plataforma]').forEach(function (el) {
+      var nome = el.getAttribute('data-plataforma');
+      var ativar = function () { grade.setAttribute('data-ativo', nome); };
+      var limpar = function () { grade.removeAttribute('data-ativo'); };
+      el.addEventListener('mouseenter', ativar);
+      el.addEventListener('mouseleave', limpar);
+      el.addEventListener('focusin', ativar);
+      el.addEventListener('focusout', limpar);
+    });
+  })();
+</script>
+</body>
+</html>
